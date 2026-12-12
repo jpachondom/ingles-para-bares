@@ -51,6 +51,9 @@ h3 { margin: 1.6rem 0 .6rem; font-size: 1.05rem; color: var(--acc2); }
 .welcome { padding: 40px 22px; text-align: center; }
 .welcome h1 { font-size: 1.8rem; margin: 8px 0; }
 .logo { font-size: 4rem; margin-top: 12px; }
+.logo-img { width: 120px; height: 120px; margin-top: 12px; border-radius: 26px; image-rendering: pixelated; box-shadow: 0 0 0 3px #ff7a3d; }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 800; color: var(--acc2); margin-bottom: 10px; }
+.brand img { border-radius: 7px; image-rendering: pixelated; }
 .lead { color: var(--mut); }
 .bul { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 8px; text-align: left; }
 .bul li { background: var(--card); padding: 10px 14px; border-radius: 12px; }

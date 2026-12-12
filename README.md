@@ -1,4 +1,4 @@
-# 🍸 Inglés para Bares
+# English 4 Nicole
 
 App gratuita para aprender el inglés que se usa atendiendo en bares y restoranes de Chile: recibir clientes, tomar pedidos, explicar la carta, manejar alergias, cobrar, explicar la propina y conversar con turistas.
 

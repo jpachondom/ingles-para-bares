@@ -1,4 +1,4 @@
-/* Inglés para Bares: app de una sola página, sin servidor. El progreso se guarda en el teléfono (localStorage). */
+/* English 4 Nicole: app de una sola página, sin servidor. El progreso se guarda en el teléfono (localStorage). */
 (function () {
   "use strict";
 
@@ -175,8 +175,8 @@
 
   V.welcome = () => `
     <div class="welcome">
-      <div class="logo">🍸</div>
-      <h1>Inglés para Bares</h1>
+      <img class="logo-img" src="icons/logo.png" alt="Nicole en pixel art" width="120" height="120">
+      <h1>English 4 Nicole</h1>
       <p class="lead">Aprende el inglés que de verdad usas atendiendo: pedir, recomendar, cobrar y conversar con turistas.</p>
       <ul class="bul">
         <li>⏱️ 10 minutos al día</li><li>🔊 Escucha y repite en voz alta</li><li>🎮 Simulador de clientes reales</li><li>📋 Practica la carta de tu bar</li>
@@ -196,6 +196,7 @@
         : `<button class="btn big" data-a="sims">🎮 ¡Terminaste las lecciones! Ir al simulador</button>`;
     return `
       <header class="hero">
+        <div class="brand"><img src="icons/logo.png" alt="" width="28" height="28"> English 4 Nicole</div>
         <div class="row between">
           <div><div class="hi">¡Hola, ${esc(S.name)}!</div><div class="lvl">${L.icon} ${esc(L.name)}</div></div>
           <div class="streak" title="Días seguidos">🔥 ${S.streak || 0}</div>
