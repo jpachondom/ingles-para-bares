@@ -1,5 +1,5 @@
 // Guarda la app en el teléfono para que funcione sin internet.
-const CACHE = "ipb-v2";
+const CACHE = "ipb-v3";
 const FILES = ["./", "index.html", "css/styles.css", "js/data-core.js", "js/data-carta-volcan.js", "js/data-sim.js", "js/app.js",
   "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "icons/logo.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES))); self.skipWaiting(); });
