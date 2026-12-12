@@ -175,7 +175,7 @@
 
   V.welcome = () => `
     <div class="welcome">
-      <img class="logo-img" src="icons/logo.png" alt="Nicole en pixel art" width="120" height="120">
+      <img class="logo-img" src="icons/logo.png" alt="Gato blanco en pixel art" width="120" height="120">
       <h1>English 4 Nicole</h1>
       <p class="lead">Aprende el inglés que de verdad usas atendiendo: pedir, recomendar, cobrar y conversar con turistas.</p>
       <ul class="bul">
