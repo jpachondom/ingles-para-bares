@@ -1,5 +1,5 @@
 """Genera el logo pixel art de Nicole (32x32) en icons/. Uso: python3 tools/make_logo.py"""
-from PIL import Image
+from PIL import Image, ImageDraw
 M = """
 ................................
 ................................
@@ -22,8 +22,8 @@ M = """
 ....HHHHHSPPSSSssSSSPPSHHHHH....
 ....HhHHHSSSSSSSSSSSSSSHHHHH....
 ....HhHHHSSSSSRRRRSSSSSHHhHH....
-....HHHHHSSSSRLLLLRSSSSHHhHH....
-....HHHHHSSSSSRrrRSSSSSHHHHH....
+....HHHHHSSSSSrrrrSSSSSHHhHH....
+....HHHHHSSSSSSSSSSSSSSHHHHH....
 ....HHHHHHSSSSSSSSSSSSHHHHHH....
 ....HHHHHHHSSSSSSSSSSHHHHHHH....
 ...HHHHHHHHHSSSSSSSSHHHHHHHHH...
@@ -34,16 +34,27 @@ M = """
 .HHHHHHUUUUUUUSSSSUUUUUUUHHHHHH.
 .HHHHHUUUUUUUUUUUUUUUUUUUUHHHHH.
 """.split()
-C = {".": "#1b1230", "H": "#2c1912", "h": "#5a3424", "S": "#f6d2b8", "s": "#e4b294",
-     "B": "#24140f", "K": "#140b08", "W": "#ffffff", "I": "#4a2a1b", "A": "#fff0e4",
-     "G": "#e9b864", "P": "#f3a29c", "R": "#cf5363", "L": "#b03f50", "r": "#e88390",
+C = {".": "#1b1230", "H": "#120d0d", "h": "#2e2426", "S": "#f6d2b8", "s": "#e4b294",
+     "B": "#0f0a0a", "K": "#140b08", "W": "#ffffff", "I": "#4a2a1b", "A": "#fff0e4",
+     "G": "#e9b864", "P": "#f3a29c", "R": "#d0606e", "r": "#e4949b",
      "N": "#ffb03d", "n": "#ff7a3d", "U": "#efecf4", "O": "#ffb03d"}
 N = len(M)
 assert all(len(r) == N for r in M), [(i, len(r)) for i, r in enumerate(M) if len(r) != N]
 img = Image.new("RGB", (N, N))
-img.putdata([tuple(int(C[ch][i:i + 2], 16) for i in (1, 3, 5)) for r in M for ch in r])
+rgb = lambda h: tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
+# Los lentes (G) se dibujan aparte, más delgados que un "píxel": aquí la celda toma el color de debajo.
+img.putdata([rgb(C["S" if ch == "G" and 9 <= x <= 22 else "H" if ch == "G" else ch]) for r in M for x, ch in enumerate(r)])
+G = [(x, y) for y, r in enumerate(M) for x, ch in enumerate(r) if ch == "G"]
 for name, size in [("icon-192.png", 192), ("icon-512.png", 512), ("apple-touch-icon.png", 180), ("logo.png", 256)]:
     k = size // N  # escala entera: todos los "píxeles" iguales; el resto se rellena con fondo
     out = Image.new("RGB", (size, size), C["."])
     out.paste(img.resize((N * k, N * k), Image.NEAREST), ((size - N * k) // 2,) * 2)
+    o, t, d = (size - N * k) // 2, max(1, round(k * 0.35)), ImageDraw.Draw(out)
+    for x, y in G:  # marco fino pegado al borde interior del lente
+        X, Y = o + x * k, o + y * k
+        if y == 12: box = (X, Y + k - t, X + k - 1, Y + k - 1)
+        elif y == 17: box = (X, Y, X + k - 1, Y + t - 1)
+        elif x in (8, 17): box = (X + k - t, Y, X + k - 1, Y + k - 1)
+        else: box = (X, Y, X + t - 1, Y + k - 1)
+        d.rectangle(box, fill=rgb(C["G"]))
     out.save(f"icons/{name}")
